@@ -71,36 +71,45 @@ private boolean canBreakLog(Player player) {
 }
 
 
-    private void breakTree(Block block, Set<Block> visited, Player player, int maxLogs, int[] count) {
-        if(visited.contains(block) || !isLog(block.getType())) return;
-        if (maxLogs != -1 && count[0] >= maxLogs) {
-            return;
-        }
+  private void breakTree(Block block, Set<Block> visited, Player player, int maxLogs, int[] count) {
+    if (visited.contains(block)) return;
 
+    Material type = block.getType();
+
+
+    if (isLog(type)) {
+        if (maxLogs != -1 && count[0] >= maxLogs) return;
         if (!canBreakLog(player)) return;
 
         visited.add(block);
         block.breakNaturally();
         count[0]++;
 
-        for (Block nearby : getNearbyBlocks(block)) {
-            if (isLeaf(nearby.getType())) nearby.breakNaturally();
-        }
 
         for (Block connected : getNearbyBlocks(block)) {
             breakTree(connected, visited, player, maxLogs, count);
         }
-
     }
 
-    private Block[] getNearbyBlocks(Block block) {
-        return new Block[]{
-                block.getRelative(0, 1, 0), 
-                block.getRelative(1, 0, 0),
-                block.getRelative(-1, 0, 0),
-                block.getRelative(0, 0, 1),
-                block.getRelative(0, 0, -1)
-        };
+
+    else if (isLeaf(type)) {
+        visited.add(block);
+        block.breakNaturally();
     }
+}
+
+
+private Block[] getNearbyBlocks(Block block) {
+    Set<Block> neighbors = new HashSet<>();
+    for (int x = -1; x <= 1; x++) {
+        for (int y = -1; y <= 1; y++) {
+            for (int z = -1; z <= 1; z++) {
+                if (x == 0 && y == 0 && z == 0) continue; // skip self
+                neighbors.add(block.getRelative(x, y, z));
+            }
+        }
+    }
+    return neighbors.toArray(new Block[0]);
+}
 
 }
