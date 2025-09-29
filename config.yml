@@ -1,0 +1,3 @@
+enabled: True
+durabilityPerLog: 1
+maxLogsPerTree: -1 #-1 is infinite

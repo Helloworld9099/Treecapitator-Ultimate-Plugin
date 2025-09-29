@@ -1,0 +1,5 @@
+main: treecapitator.Treecapitator
+version: 1.0.0
+name: Treecapitator
+author: Seraphio
+api-version: 1.21
